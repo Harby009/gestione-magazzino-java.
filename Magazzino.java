@@ -38,4 +38,43 @@ class Magazzino{
         }
         return null;
     }
+
+    double calcolaValoreTotale(){
+        double somma=0;
+        for(int i=0;i<nP;i++){
+            somma=somma+(elencoProdotto[i].getPrezzo()*elencoProdotto[i].getQuantita());
+        }
+        return somma;
+    }
+
+    boolean aggiornaQuantita(String codice, int nuovaQuantita) {
+
+        Prodotto p;
+        p=cercaPerCodice(codice);
+
+        if(p==null){
+            return false;
+        }
+
+        p.setQuantita(nuovaQuantita);
+        return true;
+    }
+
+    Prodotto trovaProdottoPiuCostoso(){
+
+        if(elencoProdotto==null||elencoProdotto.length==0){
+            return null;
+        }
+
+        Prodotto piuCostoso=elencoProdotto[0];
+
+        for(int i=1;i<elencoProdotto.length;i++){
+
+            if(elencoProdotto[i]!=null&&elencoProdotto[i].getPrezzo()>piuCostoso.getPrezzo()){
+                piuCostoso=elencoProdotto[i];
+            }
+        }
+
+        return piuCostoso;
+    }
 }
